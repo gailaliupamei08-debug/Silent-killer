@@ -1,0 +1,306 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>PHUNGAN 3.0 | Future World</title>
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;background:#030805;color:#eaffef;
+ font-family:Arial,sans-serif;
+}
+:root{--green:#00ff75;--panel:#0b1710}
+header{
+ padding:18px;text-align:center;
+ background:#07130b;border-bottom:1px solid #00ff7555;
+ position:sticky;top:0;z-index:5
+}
+.logo{font-size:26px;font-weight:bold;
+ color:var(--green);letter-spacing:5px;
+ text-shadow:0 0 18px var(--green)}
+header p{color:#8da995;font-size:11px;letter-spacing:3px}
+nav{display:flex;gap:8px;overflow-x:auto;
+ padding:12px;background:#08120b}
+nav button,.action{
+ background:#102418;color:#00ff75;
+ border:1px solid #00ff7566;border-radius:8px;
+ padding:11px;white-space:nowrap;cursor:pointer
+}
+nav button:active,.action:active{background:#00ff75;color:#001b0a}
+main{max-width:850px;margin:auto;padding:18px}
+.panel{
+ display:none;background:var(--panel);
+ border:1px solid #00ff7544;border-radius:14px;
+ padding:20px;margin:12px 0;
+ box-shadow:0 0 18px #00ff7510
+}
+.panel.active{display:block}
+h2{color:var(--green)}
+h3{color:#b5ffc9}
+p{color:#b4c7b8;line-height:1.6}
+input{
+ width:100%;padding:13px;margin:8px 0;
+ background:#020904;border:1px solid #00ff7566;
+ border-radius:7px;color:white
+}
+.action{margin-top:8px}
+.result{color:var(--green);min-height:24px;margin-top:12px}
+.hero{text-align:center;padding:45px 10px}
+.hero h1{font-size:48px;color:var(--green);
+ text-shadow:0 0 25px #00ff75}
+.card{
+ background:#102016;border:1px solid #00ff7533;
+ border-radius:10px;padding:15px;margin:10px 0
+}
+#space{
+ height:230px;position:relative;overflow:hidden;
+ background:radial-gradient(circle,#143a23,#020704 70%);
+ border-radius:12px
+}
+.star{position:absolute;width:3px;height:3px;
+ background:#00ff75;border-radius:50%;
+ box-shadow:0 0 8px #00ff75}
+.planet{display:inline-block;margin:12px;
+ border-radius:50%;width:55px;height:55px;
+ background:radial-gradient(circle at 30% 30%,#b5ffc8,#00a94c,#06351b);
+ cursor:pointer;box-shadow:0 0 18px #00ff75}
+footer{text-align:center;color:#688472;padding:25px}
+small{color:#8ba995}
+</style>
+</head>
+<body>
+
+<header>
+ <div class="logo">PHUNGAN</div>
+ <p>FUTURE WORLD • VERSION 3.0</p>
+</header>
+
+<nav>
+ <button onclick="show('home')">Home</button>
+ <button onclick="show('ai')">AI Chat</button>
+ <button onclick="show('galaxy')">Galaxy</button>
+ <button onclick="show('games')">Games</button>
+ <button onclick="show('typing')">Typing</button>
+ <button onclick="show('quiz')">Quiz</button>
+ <button onclick="show('system')">Dashboard</button>
+ <button onclick="show('cyber')">Cyber Lab</button>
+</nav>
+
+<main>
+
+<section id="home" class="panel active">
+ <div class="hero">
+  <h1>PHUNGAN</h1>
+  <h3>WELCOME TO THE FUTURE</h3>
+  <p>Explore technology, games, space and artificial intelligence.</p>
+  <button class="action" onclick="show('ai')">ENTER FUTURE WORLD</button>
+ </div>
+ <div class="card">
+  <h3>🚀 Your Digital Universe</h3>
+  <p>One website. Many experiments. Endless possibilities.</p>
+ </div>
+ <div class="card">
+  <h3>💚 PHUNGAN PROJECTS</h3>
+  <p>PHUNGAN AI • PHUNGAN Calculator • PHUNGAN Website</p>
+ </div>
+</section>
+
+<section id="ai" class="panel">
+ <h2>🤖 PHUNGAN AI</h2>
+ <p>A simple local demo chatbot. It does not connect to an online AI service.</p>
+ <div id="chat" class="card">PHUNGAN AI: Hello! What would you like to explore?</div>
+ <input id="question" placeholder="Type your message...">
+ <button class="action" onclick="chat()">SEND MESSAGE</button>
+</section>
+
+<section id="galaxy" class="panel">
+ <h2>🌌 INTERACTIVE GALAXY</h2>
+ <p>Choose a planet to discover its name.</p>
+ <div id="space"></div>
+ <div style="text-align:center">
+  <span class="planet" onclick="planet('Emerald')"></span>
+  <span class="planet" onclick="planet('Nova')"></span>
+  <span class="planet" onclick="planet('Phungan')"></span>
+ </div>
+ <div id="planetResult" class="result"></div>
+</section>
+
+<section id="games" class="panel">
+ <h2>🎮 NUMBER GUESSING GAME</h2>
+ <p>Guess a secret number between 1 and 20.</p>
+ <input id="guess" type="number" min="1" max="20" placeholder="Enter number">
+ <button class="action" onclick="play()">GUESS</button>
+ <button class="action" onclick="resetGame()">NEW GAME</button>
+ <div id="gameResult" class="result"></div>
+</section>
+
+<section id="typing" class="panel">
+ <h2>⌨️ TYPING CHALLENGE</h2>
+ <div class="card" id="sentence">Technology creates new possibilities.</div>
+ <input id="typed" placeholder="Type the sentence above">
+ <button class="action" onclick="startTyping()">START / RESET TIMER</button>
+ <button class="action" onclick="checkTyping()">CHECK SPEED</button>
+ <div id="typingResult" class="result"></div>
+</section>
+
+<section id="quiz" class="panel">
+ <h2>🧠 TECHNOLOGY QUIZ</h2>
+ <div class="card" id="quizQuestion"></div>
+ <div id="quizOptions"></div>
+ <div id="quizResult" class="result"></div>
+ <button class="action" onclick="nextQuiz()">NEXT QUESTION</button>
+</section>
+
+<section id="system" class="panel">
+ <h2>🖥️ SYSTEM DASHBOARD</h2>
+ <div class="card">LOCAL CLOCK: <h3 id="clock">Loading...</h3></div>
+ <div class="card">DATE: <h3 id="date"></h3></div>
+ <div class="card">WEBSITE STATUS: <h3>ONLINE</h3></div>
+ <div class="card">SYSTEM MODE: <h3>SIMULATION</h3></div>
+ <p>Statistics shown here are demonstration values, not real hardware readings.</p>
+</section>
+
+<section id="cyber" class="panel">
+ <h2>🔐 CYBERSECURITY LAB</h2>
+ <div class="card">
+  <h3>Lesson 1: Strong passwords</h3>
+  <p>Use long, unique passwords and a password manager. Never share passwords.</p>
+ </div>
+ <div class="card">
+  <h3>Lesson 2: Phishing awareness</h3>
+  <p>Check website addresses before signing in. Avoid suspicious links and attachments.</p>
+ </div>
+ <div class="card">
+  <h3>Lesson 3: Website security</h3>
+  <p>HTTPS encrypts data sent between your browser and a website.</p>
+ </div>
+ <div class="card">
+  <h3>Lesson 4: Safe practice</h3>
+  <p>Learn only in your own test projects or systems where you have permission.</p>
+ </div>
+</section>
+
+</main>
+
+<footer>
+ © 2026 PHUNGAN • FUTURE WORLD
+</footer>
+
+<script>
+function show(id){
+ document.querySelectorAll('.panel').forEach(p=>p.classList.remove('active'));
+ document.getElementById(id).classList.add('active');
+ window.scrollTo(0,0);
+}
+
+function chat(){
+ let q=document.getElementById('question').value.trim();
+ if(!q)return;
+ let reply="Interesting! Keep learning and exploring technology.";
+ let lower=q.toLowerCase();
+ if(lower.includes('hello')||lower.includes('hi'))reply="Hello! Welcome to PHUNGAN AI!";
+ else if(lower.includes('name'))reply="I am PHUNGAN AI, your local demo assistant.";
+ else if(lower.includes('python'))reply="Python is a popular programming language.";
+ else if(lower.includes('website'))reply="You are exploring your PHUNGAN website!";
+ else if(lower.includes('gai mei louthuan'))reply="gai mei louthuan";
+ else if(lower.includes('nang ta thou rui kasiam lou tuang'))reply="sir phungan rui";
+ document.getElementById('chat').innerHTML=
+ "<p>You: "+escapeHTML(q)+"</p><p>PHUNGAN AI: "+reply+"</p>";
+ document.getElementById('question').value='';
+}
+function escapeHTML(s){
+ return s.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+}
+
+let secret=Math.floor(Math.random()*20)+1;
+function play(){
+ let n=Number(document.getElementById('guess').value);
+ if(!Number.isInteger(n)||n<1||n>20){
+ document.getElementById('gameResult').textContent="Enter a number from 1 to 20.";
+ return;
+ }
+ document.getElementById('gameResult').textContent=
+ n===secret?"🎉 Correct! You won!":n<secret?"Try a higher number!":"Try a lower number!";
+}
+function resetGame(){
+ secret=Math.floor(Math.random()*20)+1;
+ document.getElementById('guess').value='';
+ document.getElementById('gameResult').textContent="New number created. Good luck!";
+}
+
+function planet(name){
+ document.getElementById('planetResult').textContent=
+ "You discovered planet "+name+"!";
+}
+let space=document.getElementById('space');
+for(let i=0;i<65;i++){
+ let s=document.createElement('span');
+ s.className='star';
+ s.style.left=Math.random()*100+'%';
+ s.style.top=Math.random()*100+'%';
+ space.appendChild(s);
+}
+
+let startTime=0;
+const sentence="Technology creates new possibilities.";
+function startTyping(){
+ startTime=Date.now();
+ document.getElementById('typed').value='';
+ document.getElementById('typingResult').textContent="Timer started! Type the sentence.";
+}
+function checkTyping(){
+ let value=document.getElementById('typed').value;
+ if(!startTime){
+ document.getElementById('typingResult').textContent="Press START first.";
+ return;
+ }
+ if(value!==sentence){
+ document.getElementById('typingResult').textContent="Check your sentence and try again.";
+ return;
+ }
+ let mins=(Date.now()-startTime)/60000;
+ let wpm=Math.round(5/mins);
+ document.getElementById('typingResult').textContent="Completed! Approx. "+wpm+" words per minute.";
+}
+document.getElementById('sentence').textContent=sentence;
+
+const questions=[
+ {q:"What does CPU stand for?",o:["Central Processing Unit","Computer Power Unit","Central Program Utility"],a:0},
+ {q:"Which language is popular for beginners?",o:["Python","HTML only","Binary only"],a:0},
+ {q:"What does RAM do?",o:["Stores temporary working data","Prints photos","Connects speakers"],a:0},
+ {q:"What does HTTPS help provide?",o:["Secure communication","More battery","Faster typing"],a:0}
+];
+let qi=0;
+function nextQuiz(){
+ let q=questions[qi];
+ document.getElementById('quizQuestion').textContent=q.q;
+ let box=document.getElementById('quizOptions');
+ box.innerHTML='';
+ q.o.forEach((o,i)=>{
+ let b=document.createElement('button');
+ b.className='action';
+ b.textContent=o;
+ b.style.display='block';
+ b.onclick=()=>{
+ document.getElementById('quizResult').textContent=
+ i===q.a?"Correct! 🎉":"Not quite. Try the next question.";
+ };
+ box.appendChild(b);
+ });
+ qi=(qi+1)%questions.length;
+ document.getElementById('quizResult').textContent='';
+}
+nextQuiz();
+
+function updateClock(){
+ let d=new Date();
+ document.getElementById('clock').textContent=d.toLocaleTimeString();
+ document.getElementById('date').textContent=d.toLocaleDateString();
+}
+setInterval(updateClock,1000);
+updateClock();
+</script>
+</body>
+</html>
